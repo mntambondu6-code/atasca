@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>atasca | Portuguese Restaurant &amp; Pub — Westville, Kloof &amp; Pietermaritzburg</title>
+  <meta name="description" content="atasca — Authentic Portuguese heritage restaurant &amp; pub in KwaZulu-Natal since 2011. Explore The Atasca Journal, search the ZAR menu, estimate your table tab, and book directly on WhatsApp." />
+  <meta name="theme-color" content="#0F2547" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="atasca" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            porcelain: '#FAF9F6',
+            navy: '#0F2547',
+            cobalt: '#1D4ED8',
+            azulejo: '#1E40AF',
+            gold: '#C5A059',
+            crisp: '#FFFFFF',
+            ink: '#132238',
+            muted: '#52637A'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-porcelain: #FAF9F6;
+      --navy-deep: #0F2547;
+      --cobalt-bright: #1D4ED8;
+      --gold-warm: #C5A059;
+    }
+    body {
+      background-color: var(--bg-porcelain);
+      color: #132238;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    .azulejo-border {
+      background-image:
+        radial-gradient(circle at 2px 2px, rgba(29, 78, 216, 0.14) 1.5px, transparent 0),
+        radial-gradient(circle at 12px 12px, rgba(15, 37, 71, 0.1) 1.5px, transparent 0);
+      background-size: 20px 20px;
+    }
+    .azulejo-tile-pattern {
+      background-color: #0F2547;
+      background-image:
+        linear-gradient(45deg, rgba(29, 78, 216, 0.25) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(29, 78, 216, 0.25) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(197, 160, 89, 0.14) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(197, 160, 89, 0.14) 75%);
+      background-size: 32px 32px;
+      background-position: 0 0, 0 16px, 16px -16px, -16px 0;
+    }
+    body.focus-magazine-mode .non-magazine-section {
+      display: none !important;
+    }
+  </style>
+  <script>
+    (function setupSingleFilePWA() {
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="36" fill="#0F2547"/><rect x="14" y="14" width="164" height="164" rx="26" fill="none" stroke="#C5A059" stroke-width="3"/><path d="M96 34 L124 68 L96 102 L68 68 Z" fill="none" stroke="#60A5FA" stroke-width="3"/><text x="96" y="146" text-anchor="middle" fill="#FAF9F6" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="78">a</text></svg>`;
+      const iconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+
+      const appleLink = document.createElement('link');
+      appleLink.rel = 'apple-touch-icon';
+      appleLink.href = iconDataUrl;
+      document.head.appendChild(appleLink);
+
+      const manifestObj = {
+        name: 'atasca — Portuguese Restaurant & Pub',
+        short_name: 'atasca',
+        description: 'Portuguese heritage restaurant & pub in Westville, Kloof & Pietermaritzburg.',
+        start_url: './',
+        scope: './',
+        display: 'standalone',
+        background_color: '#FAF9F6',
+        theme_color: '#0F2547',
+        icons: [
+          {
+            src: iconDataUrl,
+            sizes: '192x192',
+            type: 'image/svg+xml',
+            purpose: 'any maskable'
+          }
+        ]
+      };
+      const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+      const manifestUrl = URL.createObjectURL(manifestBlob);
+      const manifestLink = document.createElement('link');
+      manifestLink.rel = 'manifest';
+      manifestLink.href = manifestUrl;
+      document.head.appendChild(manifestLink);
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        const swCode = `
+          const CACHE_NAME = 'atasca-kzn-v1';
+          self.addEventListener('install', (event) => {
+            event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(['./']).catch(() => {})));
+            self.skipWaiting();
+          });
+          self.addEventListener('activate', (event) => {
+            event.waitUntil(
+              caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+            );
+            self.clients.claim();
+          });
+          self.addEventListener('fetch', (event) => {
+            if (event.request.method !== 'GET') return;
+            event.respondWith(
+              fetch(event.request)
+                .then((res) => {
+                  const clone = res.clone();
+                  caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
+                  return res;
+                })
+                .catch(() => caches.match(event.request))
+            );
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(swBlob);
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register(swUrl, { scope: './' }).catch(() => {});
+        });
+      }
+    })();
+  </script>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-navy selection:text-gold">
+
+  <!-- Top Navigation -->
+  <header class="non-magazine-section sticky top-0 z-40 bg-porcelain/95 backdrop-blur-md border-b border-navy/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-9 h-9 rounded-full bg-navy text-gold font-serif italic font-bold text-2xl flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          a
+        </span>
+        <div class="leading-none">
+          <span class="font-serif font-bold text-2xl tracking-tight text-navy">atasca</span>
+          <span class="block font-mono text-[10px] uppercase tracking-widest text-cobalt">Est. 2011 · KZN</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-ink">
+        <a href="#gallery" class="hover:text-cobalt transition-colors">The Journal</a>
+        <a href="#menu" class="hover:text-cobalt transition-colors">À La Carte</a>
+        <a href="#locations" class="hover:text-cobalt transition-colors">Houses</a>
+        <button type="button" onclick="openBookingModal()" class="hover:text-cobalt transition-colors">Bookings</button>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          type="button"
+          id="install-pwa-btn"
+          onclick="installAtascaApp()"
+          class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full border border-navy/25 text-navy text-xs font-semibold hover:bg-navy hover:text-crisp transition-colors"
+          title="Install atasca app"
+        >
+          <span>Install App</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openBookingModal()"
+          class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-cobalt text-crisp text-xs font-semibold tracking-wide hover:bg-navy transition-colors shadow-sm"
+        >
+          <span>Book Table</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="toggleTabDrawer(true)"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-navy text-crisp text-xs font-semibold hover:bg-azulejo transition-colors shadow-sm"
+        >
+          <span>Table Tab</span>
+          <span id="nav-tab-count" class="px-2 py-0.5 rounded-full bg-gold text-navy font-mono font-bold text-[11px]">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero & KZN House Switcher -->
+  <section id="top" class="non-magazine-section relative overflow-hidden azulejo-tile-pattern text-crisp border-b-4 border-gold">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-crisp/10 border border-gold/40 text-gold font-mono text-xs uppercase tracking-widest">
+            <span>Portuguese Heritage · KwaZulu-Natal</span>
+          </div>
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.02] tracking-tight">
+            Flame, Azulejo &amp; <span class="italic text-gold">Portuguese</span> Soul.
+          </h1>
+          <p class="text-porcelain/85 text-base sm:text-lg max-w-2xl leading-relaxed">
+            From piri-piri grilled prawns and prego rolls to generous pub pours and warm hospitality across
+            <strong class="text-crisp font-semibold">Westville</strong>,
+            <strong class="text-crisp font-semibold">Kloof</strong>, and
+            <strong class="text-crisp font-semibold">Pietermaritzburg</strong>.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#gallery" class="px-5 py-3 rounded-full bg-gold text-navy font-semibold text-sm hover:bg-crisp transition-colors shadow">
+              Read Issue 01 Journal
+            </a>
+            <a href="#menu" class="px-5 py-3 rounded-full bg-crisp/10 border border-crisp/30 text-crisp font-semibold text-sm hover:bg-crisp/20 transition-colors">
+              Explore ZAR Menu
+            </a>
+            <button type="button" onclick="openBookingModal()" class="px-5 py-3 rounded-full bg-cobalt text-crisp font-semibold text-sm hover:bg-blue-600 transition-colors shadow">
+              WhatsApp Reservation
+            </button>
+          </div>
+        </div>
+
+        <!-- Active KZN House Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-porcelain text-ink rounded-2xl p-5 sm:p-6 shadow-2xl border border-gold/50">
+            <div class="flex items-center justify-between gap-2 pb-4 border-b border-navy/10">
+              <span class="font-mono text-[11px] uppercase tracking-widest text-cobalt font-semibold">Select KZN House</span>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-navy/10 text-navy font-medium">3 Locations</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 my-4" role="tablist" aria-label="atasca KZN branches">
+              <button type="button" data-branch-btn="westville" onclick="selectBranch('westville')" class="branch-pill py-2 px-2 rounded-xl text-xs font-bold transition-all bg-navy text-crisp shadow">
+                Westville
+              </button>
+              <button type="button" data-branch-btn="kloof" onclick="selectBranch('kloof')" class="branch-pill py-2 px-2 rounded-xl text-xs font-bold transition-all bg-navy/10 text-navy hover:bg-navy/20">
+                Kloof
+              </button>
+              <button type="button" data-branch-btn="pmb" onclick="selectBranch('pmb')" class="branch-pill py-2 px-2 rounded-xl text-xs font-bold transition-all bg-navy/10 text-navy hover:bg-navy/20">
+                PMB
+              </button>
+            </div>
+
+            <div id="hero-branch-card" class="space-y-3">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h2 id="branch-name" class="font-serif text-2xl font-bold text-navy">atasca Westville</h2>
+                  <p id="branch-address" class="text-xs sm:text-sm text-muted mt-0.5">Shop 14, Westville Junction, Jan Hofmeyr Rd, Westville</p>
+                </div>
+                <span class="font-mono text-xs font-semibold text-cobalt bg-cobalt/10 px-2.5 py-1 rounded-lg shrink-0">OPEN</span>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-2.5 pt-1 text-xs">
+                <div class="bg-crisp rounded-xl p-3 border border-navy/10">
+                  <span class="block font-mono text-[10px] uppercase text-muted">Hours</span>
+                  <span id="branch-hours" class="font-semibold text-ink">Daily · 11:00 – 23:00</span>
+                </div>
+                <div class="bg-crisp rounded-xl p-3 border border-navy/10">
+                  <span class="block font-mono text-[10px] uppercase text-muted">Direct Line</span>
+                  <a id="branch-phone-link" href="tel:+27658783775" class="font-mono font-semibold text-navy hover:text-cobalt">065 878 3775</a>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 pt-2">
+                <button type="button" onclick="openBookingModal(currentBranchId)" class="flex-1 py-2.5 px-4 rounded-xl bg-navy text-crisp text-xs font-semibold hover:bg-cobalt transition-colors text-center">
+                  Book This House on WhatsApp
+                </button>
+                <a id="branch-menu-jump" href="#menu" class="py-2.5 px-3.5 rounded-xl border border-navy/20 text-navy text-xs font-semibold hover:bg-navy/5 transition-colors">
+                  Menu
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE ATASCA JOURNAL (7-Spread Editorial Lookbook) -->
+  <section id="gallery" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-navy/15">
+      <div>
+        <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-cobalt font-semibold">
+          <span>Interactive Editorial Lookbook</span>
+          <span>·</span>
+          <span id="spread-counter-badge">Spread 1 of 7</span>
+        </div>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-navy mt-1">
+          The Atasca Journal — <span class="italic font-semibold text-azulejo">Issue 01: Hospitality &amp; Flame</span>
+        </h2>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" id="mode-flipbook-btn" onclick="setGalleryMode('flipbook')" class="px-4 py-2 rounded-full text-xs font-bold bg-navy text-crisp shadow-xs transition-all">
+          Flipbook View
+        </button>
+        <button type="button" id="mode-all-btn" onclick="setGalleryMode('all')" class="px-4 py-2 rounded-full text-xs font-bold bg-crisp text-navy border border-navy/20 hover:border-navy transition-all">
+          Full Editorial Spreads
+        </button>
+        <button type="button" id="focus-mag-btn" onclick="toggleFocusMagazineMode()" class="px-4 py-2 rounded-full text-xs font-bold bg-gold/20 text-navy border border-gold/50 hover:bg-gold/30 transition-all">
+          Focus Magazine Only
+        </button>
+      </div>
+    </div>
+
+    <!-- Flipbook Container -->
+    <div id="flipbook-view" class="mt-8">
+      <div id="flipbook-stage" class="bg-crisp rounded-3xl border border-navy/15 shadow-lg overflow-hidden"></div>
+
+      <!-- Controls & Spread Dots -->
+      <div class="mt-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="prevSpread()" class="px-4 py-2 rounded-full border border-navy/20 bg-crisp text-navy text-xs font-bold hover:bg-navy hover:text-crisp transition-colors">
+            ← Previous Page
+          </button>
+          <button type="button" onclick="nextSpread()" class="px-4 py-2 rounded-full bg-navy text-crisp text-xs font-bold hover:bg-cobalt transition-colors">
+            Next Page →
+          </button>
+        </div>
+
+        <div id="spread-dots" class="flex items-center gap-1.5 flex-wrap justify-center"></div>
+
+        <span class="font-mono text-[11px] text-muted hidden sm:inline">Tip: Use ← / → arrow keys</span>
+      </div>
+
+      <!-- Thumbnail Strip -->
+      <div id="thumbnail-strip" class="mt-6 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3"></div>
+    </div>
+
+    <!-- All Spreads View -->
+    <div id="all-spreads-view" class="hidden mt-8 space-y-8"></div>
+  </section>
+  <!-- SEARCHABLE À LA CARTE MENU (ZAR) -->
+  <section id="menu" class="non-magazine-section py-12 sm:py-16 bg-crisp border-y border-navy/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-navy/15">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-cobalt font-semibold">Authentic Portuguese &amp; Mozambican Kitchen</span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-bold text-navy mt-1">À La Carte Menu</h2>
+        </div>
+
+        <div class="w-full lg:w-80">
+          <label for="menu-search" class="sr-only">Search menu dishes</label>
+          <input
+            id="menu-search"
+            type="search"
+            oninput="renderMenu()"
+            placeholder="Search prawns, prego, espetada, trinchado..."
+            class="w-full px-4 py-2.5 rounded-xl border border-navy/20 bg-porcelain text-sm text-ink placeholder:text-muted focus:outline-none focus:border-cobalt"
+          />
+        </div>
+      </div>
+
+      <!-- Category & Origin Filters -->
+      <div class="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div id="menu-category-pills" class="flex items-center gap-2 flex-wrap"></div>
+
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="font-mono text-[11px] uppercase text-muted mr-1">Origin:</span>
+          <button type="button" data-origin="ALL" onclick="setOriginFilter('ALL')" class="origin-pill px-3 py-1 rounded-full text-xs font-bold bg-navy text-crisp">All</button>
+          <button type="button" data-origin="PT" onclick="setOriginFilter('PT')" class="origin-pill px-3 py-1 rounded-full text-xs font-bold bg-porcelain text-navy border border-navy/20">PT · Portugal</button>
+          <button type="button" data-origin="MZ" onclick="setOriginFilter('MZ')" class="origin-pill px-3 py-1 rounded-full text-xs font-bold bg-porcelain text-navy border border-navy/20">MZ · Mozambique</button>
+          <button type="button" data-origin="A" onclick="setOriginFilter('A')" class="origin-pill px-3 py-1 rounded-full text-xs font-bold bg-porcelain text-navy border border-navy/20">A · House Signature</button>
+        </div>
+      </div>
+
+      <!-- Menu Items Grid -->
+      <div id="menu-grid" class="mt-7 grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- KZN HOUSES OVERVIEW -->
+  <section id="locations" class="non-magazine-section py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+    <div class="pb-6 border-b border-navy/15">
+      <span class="font-mono text-xs uppercase tracking-widest text-cobalt font-semibold">Three KwaZulu-Natal Houses</span>
+      <h2 class="font-serif text-4xl sm:text-5xl font-bold text-navy mt-1">Visit atasca</h2>
+    </div>
+
+    <div class="mt-7 grid md:grid-cols-3 gap-6">
+      <div class="bg-crisp rounded-2xl p-6 border border-navy/15 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="font-mono text-xs font-semibold text-cobalt uppercase">Flagship House</span>
+          <h3 class="font-serif text-2xl font-bold text-navy mt-1">atasca Westville</h3>
+          <p class="text-sm text-muted mt-2">Shop 14, Westville Junction, Jan Hofmeyr Rd, Westville</p>
+          <p class="font-mono text-xs text-ink mt-3">Daily: 11:00 – 23:00</p>
+          <p class="font-mono text-xs text-navy font-semibold mt-1">Tel: 065 878 3775</p>
+        </div>
+        <button type="button" onclick="openBookingModal('westville')" class="mt-5 w-full py-2.5 rounded-xl bg-navy text-crisp text-xs font-bold hover:bg-cobalt transition-colors">
+          Reserve Westville on WhatsApp
+        </button>
+      </div>
+
+      <div class="bg-crisp rounded-2xl p-6 border border-navy/15 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="font-mono text-xs font-semibold text-cobalt uppercase">Upper Highway</span>
+          <h3 class="font-serif text-2xl font-bold text-navy mt-1">atasca Kloof</h3>
+          <p class="text-sm text-muted mt-2">Fields Shopping Centre, 13 Old Main Rd, Kloof</p>
+          <p class="font-mono text-xs text-ink mt-3">Daily: 11:00 – 22:30</p>
+          <p class="font-mono text-xs text-navy font-semibold mt-1">Tel: 031 468 2713</p>
+        </div>
+        <button type="button" onclick="openBookingModal('kloof')" class="mt-5 w-full py-2.5 rounded-xl bg-navy text-crisp text-xs font-bold hover:bg-cobalt transition-colors">
+          Reserve Kloof on WhatsApp
+        </button>
+      </div>
+
+      <div class="bg-crisp rounded-2xl p-6 border border-navy/15 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="font-mono text-xs font-semibold text-cobalt uppercase">Capital City</span>
+          <h3 class="font-serif text-2xl font-bold text-navy mt-1">atasca Pietermaritzburg</h3>
+          <p class="text-sm text-muted mt-2">39 Armitage Rd, Town Hill, Pietermaritzburg</p>
+          <p class="font-mono text-xs text-ink mt-3">Daily: 11:00 – 22:30</p>
+          <p class="font-mono text-xs text-navy font-semibold mt-1">Tel: 033 347 1833</p>
+        </div>
+        <button type="button" onclick="openBookingModal('pmb')" class="mt-5 w-full py-2.5 rounded-xl bg-navy text-crisp text-xs font-bold hover:bg-cobalt transition-colors">
+          Reserve PMB on WhatsApp
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="non-magazine-section mt-auto bg-navy text-porcelain/80 border-t-4 border-gold py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-full bg-gold text-navy font-serif italic font-bold text-xl flex items-center justify-center">a</span>
+        <div>
+          <span class="font-serif text-lg font-bold text-crisp">atasca</span>
+          <span class="block font-mono text-[10px] text-gold">Portuguese Restaurant &amp; Pub · Est. 2011</span>
+        </div>
+      </div>
+      <p class="text-center sm:text-right text-porcelain/70">Westville · Kloof · Pietermaritzburg — KwaZulu-Natal, South Africa</p>
+    </div>
+  </footer>
+
+  <!-- TABLE TAB ESTIMATOR DRAWER -->
+  <div id="tab-drawer-backdrop" onclick="toggleTabDrawer(false)" class="fixed inset-0 bg-navy/60 backdrop-blur-xs z-50 hidden"></div>
+  <aside id="tab-drawer" aria-label="Table Tab Estimator" class="fixed top-0 right-0 h-full w-full max-w-md bg-porcelain z-50 shadow-2xl border-l border-navy/15 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 bg-navy text-crisp flex items-center justify-between border-b border-gold/40">
+      <div>
+        <span class="font-mono text-[10px] uppercase tracking-widest text-gold">Group Bill Calculator</span>
+        <h3 class="font-serif text-2xl font-bold">Table Tab Estimator</h3>
+      </div>
+      <button type="button" onclick="toggleTabDrawer(false)" class="w-9 h-9 rounded-full bg-crisp/10 hover:bg-crisp/20 flex items-center justify-center text-sm font-bold">✕</button>
+    </div>
+
+    <div id="tab-items-list" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+    <div class="p-5 bg-crisp border-t border-navy/15 space-y-3">
+      <label class="flex items-center justify-between text-xs font-medium text-ink cursor-pointer">
+        <span>Include 10% Service Charge</span>
+        <input id="service-charge-toggle" type="checkbox" checked onchange="renderTabDrawer()" class="w-4 h-4 accent-navy rounded" />
+      </label>
+
+      <div class="space-y-1 text-xs border-t border-navy/10 pt-2.5">
+        <div class="flex justify-between text-muted">
+          <span>Subtotal</span>
+          <span id="tab-subtotal" class="font-mono font-semibold text-ink">R 0</span>
+        </div>
+        <div class="flex justify-between text-muted">
+          <span>Service (10%)</span>
+          <span id="tab-service" class="font-mono font-semibold text-ink">R 0</span>
+        </div>
+        <div class="flex justify-between text-base font-bold text-navy pt-1">
+          <span>Estimated Total</span>
+          <span id="tab-total" class="font-mono">R 0</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 pt-1">
+        <button type="button" onclick="clearTab()" class="py-2.5 px-3 rounded-xl border border-navy/20 text-navy text-xs font-bold hover:bg-navy/5">
+          Clear
+        </button>
+        <button type="button" onclick="shareTabWhatsApp()" class="col-span-2 py-2.5 px-4 rounded-xl bg-cobalt text-crisp text-xs font-bold hover:bg-navy transition-colors">
+          Share Tab on WhatsApp
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- WHATSAPP RESERVATION MODAL -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy/70 backdrop-blur-xs">
+    <div class="bg-porcelain rounded-3xl max-w-md w-full border border-gold/50 shadow-2xl overflow-hidden">
+      <div class="p-5 bg-navy text-crisp flex items-center justify-between">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-gold">Instant WhatsApp Booking</span>
+          <h3 class="font-serif text-2xl font-bold">Reserve a Table</h3>
+        </div>
+        <button type="button" onclick="closeBookingModal()" class="w-8 h-8 rounded-full bg-crisp/10 hover:bg-crisp/20 flex items-center justify-center text-xs font-bold">✕</button>
+      </div>
+
+      <form onsubmit="submitWhatsAppBooking(event)" class="p-5 space-y-3.5 text-xs">
+        <div>
+          <label class="block font-mono uppercase text-[10px] text-muted mb-1">Select House</label>
+          <select id="booking-branch" class="w-full px-3.5 py-2.5 rounded-xl border border-navy/20 bg-crisp text-ink font-semibold">
+            <option value="westville">atasca Westville (065 878 3775)</option>
+            <option value="kloof">atasca Kloof (031 468 2713)</option>
+            <option value="pmb">atasca Pietermaritzburg (033 347 1833)</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-mono uppercase text-[10px] text-muted mb-1">Your Name</label>
+            <input id="booking-name" type="text" required placeholder="Full name" class="w-full px-3.5 py-2.5 rounded-xl border border-navy/20 bg-crisp text-ink" />
+          </div>
+          <div>
+            <label class="block font-mono uppercase text-[10px] text-muted mb-1">Guests</label>
+            <input id="booking-guests" type="number" min="1" max="40" value="4" required class="w-full px-3.5 py-2.5 rounded-xl border border-navy/20 bg-crisp text-ink" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-mono uppercase text-[10px] text-muted mb-1">Date</label>
+            <input id="booking-date" type="date" required class="w-full px-3.5 py-2.5 rounded-xl border border-navy/20 bg-crisp text-ink" />
+          </div>
+          <div>
+            <label class="block font-mono uppercase text-[10px] text-muted mb-1">Time</label>
+            <input id="booking-time" type="time" value="19:00" required class="w-full px-3.5 py-2.5 rounded-xl border border-navy/20 bg-crisp text-ink" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-mono uppercase text-[10px] text-muted mb-1">Occasion / Notes (Optional)</label>
+          <input id="booking-notes" type="text" placeholder="Birthday, terrace table, platter pre-order..." class="w-full px-3.5 py-2.5 rounded-xl border border-navy/20 bg-crisp text-ink" />
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-cobalt text-crisp font-bold text-xs hover:bg-navy transition-colors shadow">
+          Send Reservation via WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-banner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-navy text-crisp border border-gold/60 shadow-xl text-xs font-semibold opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+  <script>
+    const BRANCHES = {
+      westville: {
+        id: 'westville',
+        name: 'atasca Westville',
+        address: 'Shop 14, Westville Junction, Jan Hofmeyr Rd, Westville',
+        hours: 'Daily · 11:00 – 23:00',
+        phoneDisplay: '065 878 3775',
+        phoneTel: '+27658783775',
+        whatsapp: '27658783775'
+      },
+      kloof: {
+        id: 'kloof',
+        name: 'atasca Kloof',
+        address: 'Fields Shopping Centre, 13 Old Main Rd, Kloof',
+        hours: 'Daily · 11:00 – 22:30',
+        phoneDisplay: '031 468 2713',
+        phoneTel: '+27314682713',
+        whatsapp: '27314682713'
+      },
+      pmb: {
+        id: 'pmb',
+        name: 'atasca Pietermaritzburg',
+        address: '39 Armitage Rd, Town Hill, Pietermaritzburg',
+        hours: 'Daily · 11:00 – 22:30',
+        phoneDisplay: '033 347 1833',
+        phoneTel: '+27333471833',
+        whatsapp: '27333471833'
+      }
+    };
+
+    const JOURNAL_SPREADS = [
+      {
+        spread: '01',
+        kicker: 'Cover Story · Est. 2011',
+        title: 'The Art of the Portuguese Table',
+        subtitle: 'Warm Azulejo hospitality, open-flame grilling, and long Sunday lunches across KwaZulu-Natal.',
+        image: '33456.jpg',
+        dishName: 'Atasca Signature Feast Platter',
+        price: 495,
+        story: 'Inspired by traditional Lisbon tascas and Lourenço Marques coastal grill houses, every table begins with warm Portuguese rolls, garlic butter, and lively conversation.'
+      },
+      {
+        spread: '02',
+        kicker: 'Coastal Flame · MZ',
+        title: 'Queen Prawns & Piri-Piri',
+        subtitle: 'Butterflied wild-caught prawns basted over coals in aged lemon-garlic piri-piri.',
+        image: '33455.jpg',
+        dishName: '12 Queen Prawns National',
+        price: 345,
+        story: 'Charred to lock in coastal sweetness and served alongside hand-cut Portuguese chips and fragrant savoury rice.'
+      },
+      {
+        spread: '03',
+        kicker: 'Tavern Classic · PT',
+        title: 'Beef Trinchado & Red Wine Jus',
+        subtitle: 'Tender cubes of aged rump simmered in rich garlic, bay leaf, and Portuguese red wine sauce.',
+        image: '33454.jpg',
+        dishName: 'Traditional Beef Trinchado',
+        price: 185,
+        story: 'Built for sharing at the center of the table—dip crusty Portuguese bread straight into the velvety reduction.'
+      },
+      {
+        spread: '04',
+        kicker: 'Open Fire · PT',
+        title: 'Espetada Madeirense',
+        subtitle: 'Hanging skewer of prime rump rubbed with coarse sea salt, crushed garlic, and fresh bay leaves.',
+        image: '33453.jpg',
+        dishName: 'Classic Beef Espetada',
+        price: 235,
+        story: 'Roasted over open flame so aromatic garlic butter drips directly onto golden chips below.'
+      },
+      {
+        spread: '05',
+        kicker: 'House Favourite · A',
+        title: 'Flame-Grilled Baby Chicken',
+        subtitle: 'Free-range spatchcock chicken marinated 24 hours in olive oil, lemon, oregano, and chili.',
+        image: '33452.jpg',
+        dishName: 'Full Portuguese Flame Chicken',
+        price: 215,
+        story: 'Choose lemon & herb, mild, or hot Mozambican piri-piri—crisp skin outside, juicy inside.'
+      },
+      {
+        spread: '06',
+        kicker: 'Pub & Pour · KZN',
+        title: 'Chopp, Sangria & Sunset Sessions',
+        subtitle: 'Ice-cold Portuguese draught beer, ruby red sangria pitchers, and match-day camaraderie.',
+        image: '33451.jpg',
+        dishName: '1L House Ruby Sangria Jug',
+        price: 165,
+        story: 'Whether gathering after work in Westville, relaxing in Kloof, or celebrating in PMB, the bar pours generously.'
+      },
+      {
+        spread: '07',
+        kicker: 'Sweet Finale · PT',
+        title: 'Pastéis de Nata & Espresso',
+        subtitle: 'Blistered puff pastry custard tarts dusted with Ceylon cinnamon alongside dark roast bica.',
+        image: '33450.jpg',
+        dishName: 'Warm Pastéis de Nata (Pair)',
+        price: 75,
+        story: 'Baked golden for a crisp caramelised top and silky vanilla-citrus custard center.'
+      }
+    ];
+
+    const MENU_ITEMS = [
+      { id: 'm1', name: 'Chouriço Flameado', category: 'Petiscos & Starters', origin: 'PT', price: 115, desc: 'Traditional Portuguese smoked pork sausage flambéed tableside with crusty bread.' },
+      { id: 'm2', name: 'Chicken Livers Peri-Peri', category: 'Petiscos & Starters', origin: 'MZ', price: 98, desc: 'Pan-seared free-range chicken livers in creamy garlic and bird’s-eye chili sauce.' },
+      { id: 'm3', name: 'Calamares Grelhados', category: 'Petiscos & Starters', origin: 'PT', price: 125, desc: 'Tender Patagonian calamari tubes grilled with lemon butter, garlic, and fresh parsley.' },
+      { id: 'm4', name: 'Rissóis de Camarão (4)', category: 'Petiscos & Starters', origin: 'PT', price: 92, desc: 'Golden half-moon pastries filled with spiced prawn béchamel.' },
+      { id: 'm5', name: '12 Queen Prawns National', category: 'Seafood & Prawns', origin: 'MZ', price: 345, desc: 'Butterflied queen prawns grilled in lemon-herb or piri-piri with chips & savoury rice.' },
+      { id: 'm6', name: 'Bacalhau à Brás', category: 'Seafood & Prawns', origin: 'PT', price: 225, desc: 'Shredded salted cod folded with matchstick potatoes, caramelised onions, egg & black olives.' },
+      { id: 'm7', name: 'Kingklip & Prawn Thermidor', category: 'Seafood & Prawns', origin: 'A', price: 275, desc: 'Grilled linefish topped with creamy prawn & white wine glaze.' },
+      { id: 'm8', name: 'Classic Beef Espetada', category: 'Flame & Grill', origin: 'PT', price: 235, desc: 'Hanging skewer of prime rump with garlic, bay leaf, sea salt & Portuguese chips.' },
+      { id: 'm9', name: 'Traditional Beef Trinchado', category: 'Flame & Grill', origin: 'PT', price: 185, desc: 'Cubed rump simmered in rich red wine, garlic & chili reduction with crusty roll.' },
+      { id: 'm10', name: 'Full Portuguese Flame Chicken', category: 'Flame & Grill', origin: 'A', price: 215, desc: 'Whole spatchcock chicken flame-grilled in Lemon & Herb, Mild, or Hot Piri-Piri.' },
+      { id: 'm11', name: 'Bitoque Steak & Egg', category: 'Flame & Grill', origin: 'PT', price: 210, desc: '250g sirloin topped with a fried farm egg, garlic jus, round chips & rice.' },
+      { id: 'm12', name: 'Steak Prego Roll', category: 'Prego & Pub', origin: 'PT', price: 118, desc: 'Marinated fillet steak on a toasted Portuguese roll with garlic piri-piri & chips.' },
+      { id: 'm13', name: 'Chicken Prego Roll', category: 'Prego & Pub', origin: 'A', price: 98, desc: 'Flame-grilled chicken breast on warm Portuguese roll with house sauce & chips.' },
+      { id: 'm14', name: 'Atasca Signature Feast Platter', category: 'Sharing Platters', origin: 'A', price: 495, desc: 'Half chicken, 8 queen prawns, chouriço, calamari, chips, rice & peri-peri sauces.' },
+      { id: 'm15', name: '1L House Ruby Sangria Jug', category: 'Drinks & Desserts', origin: 'PT', price: 165, desc: 'Portuguese red wine infused with citrus, cinnamon, brandy & fresh fruit.' },
+      { id: 'm16', name: 'Warm Pastéis de Nata (Pair)', category: 'Drinks & Desserts', origin: 'PT', price: 75, desc: 'Two blistered Portuguese custard tarts dusted with cinnamon.'},
+      { id: 'm16', name: 'Warm Pastéis de Nata (Pair)', category: 'Drinks & Desserts', origin: 'PT', price: 75, desc: 'Two blistered Portuguese custard tarts dusted with cinnamon.' }
+    ];
+
+    let currentBranchId = 'westville';
+    let currentSpreadIndex = 0;
+    let currentGalleryMode = 'flipbook';
+    let activeCategory = 'All';
+    let activeOrigin = 'ALL';
+    let tableTab = [];
+    let deferredInstallPrompt = null;
+
+    function fallbackImgSvg(title, subtitle) {
+      const safeTitle = String(title || 'atasca').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+      const safeSub = String(subtitle || 'Portuguese Heritage · KZN').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0F2547"/><stop offset="100%" stop-color="#1E40AF"/></linearGradient></defs><rect width="800" height="540" fill="url(#g)"/><rect x="28" y="28" width="744" height="484" rx="22" fill="none" stroke="#C5A059" stroke-width="2.5" stroke-opacity="0.7"/><text x="400" y="235" text-anchor="middle" fill="#C5A059" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="44">atasca</text><text x="400" y="290" text-anchor="middle" fill="#FAF9F6" font-family="Georgia, serif" font-weight="700" font-size="28">${safeTitle}</text><text x="400" y="330" text-anchor="middle" fill="#93C5FD" font-family="monospace" font-size="16">${safeSub}</text></svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    function handleImageError(imgEl, title, subtitle) {
+      if (imgEl.dataset.fallbackApplied === '1') return;
+      imgEl.dataset.fallbackApplied = '1';
+      imgEl.src = fallbackImgSvg(title, subtitle);
+    }
+
+    function showToast(message) {
+      const el = document.getElementById('toast-banner');
+      if (!el) return;
+      el.textContent = message;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function selectBranch(branchId) {
+      const branch = BRANCHES[branchId] || BRANCHES.westville;
+      currentBranchId = branch.id;
+
+      document.querySelectorAll('.branch-pill').forEach((btn) => {
+        const isSelected = btn.dataset.branchBtn === branch.id;
+        btn.className = isSelected
+          ? 'branch-pill py-2 px-2 rounded-xl text-xs font-bold transition-all bg-navy text-crisp shadow'
+          : 'branch-pill py-2 px-2 rounded-xl text-xs font-bold transition-all bg-navy/10 text-navy hover:bg-navy/20';
+      });
+
+      const nameEl = document.getElementById('branch-name');
+      const addrEl = document.getElementById('branch-address');
+      const hoursEl = document.getElementById('branch-hours');
+      const phoneEl = document.getElementById('branch-phone-link');
+      if (nameEl) nameEl.textContent = branch.name;
+      if (addrEl) addrEl.textContent = branch.address;
+      if (hoursEl) hoursEl.textContent = branch.hours;
+      if (phoneEl) {
+        phoneEl.textContent = branch.phoneDisplay;
+        phoneEl.href = 'tel:' + branch.phoneTel;
+      }
+    }
+
+    function renderFlipbook() {
+      const item = JOURNAL_SPREADS[currentSpreadIndex];
+      const badge = document.getElementById('spread-counter-badge');
+      if (badge) badge.textContent = `Spread ${currentSpreadIndex + 1} of ${JOURNAL_SPREADS.length}`;
+
+      const stage = document.getElementById('flipbook-stage');
+      if (stage && item) {
+        stage.innerHTML = `
+          <div class="grid lg:grid-cols-12">
+            <div class="lg:col-span-7 relative bg-navy min-h-[260px] sm:min-h-[380px]">
+              <img
+                src="${item.image}"
+                alt="${item.title}"
+                onerror="handleImageError(this, '${item.title.replace(/'/g, "\\'")}', 'Issue 01 · Spread ${item.spread}')"
+                class="w-full h-full object-cover max-h-[460px]"
+              />
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-navy/85 text-gold font-mono text-xs font-bold border border-gold/40">
+                SPREAD ${item.spread}
+              </span>
+            </div>
+            <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between bg-crisp">
+              <div>
+                <span class="font-mono text-xs uppercase tracking-widest text-cobalt font-semibold">${item.kicker}</span>
+                <h3 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-1 leading-tight">${item.title}</h3>
+                <p class="font-serif italic text-lg text-azulejo mt-2">${item.subtitle}</p>
+                <p class="text-sm text-muted leading-relaxed mt-4">${item.story}</p>
+              </div>
+
+              <div class="mt-6 pt-5 border-t border-navy/10 space-y-3">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <span class="block font-mono text-[10px] uppercase text-muted">Featured Dish</span>
+                    <span class="font-semibold text-sm text-ink">${item.dishName}</span>
+                  </div>
+                  <span class="font-mono text-base font-bold text-navy">R ${item.price}</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button
+                    type="button"
+                    onclick="addToTab('${item.dishName.replace(/'/g, "\\'")}', ${item.price})"
+                    class="py-2.5 px-3 rounded-xl bg-navy text-crisp text-xs font-bold hover:bg-cobalt transition-colors"
+                  >
+                    + Add to Tab
+                  </button>
+                  <button
+                    type="button"
+                    onclick="openBookingModal()"
+                    class="py-2.5 px-3 rounded-xl border border-navy/25 text-navy text-xs font-bold hover:bg-navy/5 transition-colors"
+                  >
+                    Reserve This Experience
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const dotsEl = document.getElementById('spread-dots');
+      if (dotsEl) {
+        dotsEl.innerHTML = JOURNAL_SPREADS.map((s, idx) => `
+          <button
+            type="button"
+            onclick="goToSpread(${idx})"
+            aria-label="Go to spread ${idx + 1}"
+            class="h-2.5 rounded-full transition-all ${idx === currentSpreadIndex ? 'w-7 bg-navy' : 'w-2.5 bg-navy/25 hover:bg-navy/50'}"
+          ></button>
+        `).join('');
+      }
+
+      const stripEl = document.getElementById('thumbnail-strip');
+      if (stripEl) {
+        stripEl.innerHTML = JOURNAL_SPREADS.map((s, idx) => `
+          <button
+            type="button"
+            onclick="goToSpread(${idx})"
+            class="text-left rounded-2xl overflow-hidden border-2 transition-all bg-crisp ${idx === currentSpreadIndex ? 'border-cobalt shadow-md scale-[1.02]' : 'border-navy/10 opacity-75 hover:opacity-100'}"
+          >
+            <img
+              src="${s.image}"
+              alt="${s.title}"
+              onerror="handleImageError(this, 'Spread ${s.spread}', '${s.dishName.replace(/'/g, "\\'")}')"
+              class="w-full h-16 object-cover bg-navy"
+            />
+            <div class="p-2">
+              <span class="block font-mono text-[10px] text-cobalt font-bold">Spread ${s.spread}</span>
+              <span class="block text-[11px] font-semibold text-ink truncate">${s.title}</span>
+            </div>
+          </button>
+        `).join('');
+      }
+    }
+    function renderAllSpreads() {
+      const container = document.getElementById('all-spreads-view');
+      if (!container) return;
+      container.innerHTML = JOURNAL_SPREADS.map((item) => `
+        <article class="bg-crisp rounded-3xl border border-navy/15 shadow-sm overflow-hidden grid lg:grid-cols-12">
+          <div class="lg:col-span-6 bg-navy">
+            <img
+              src="${item.image}"
+              alt="${item.title}"
+              onerror="handleImageError(this, '${item.title.replace(/'/g, "\\'")}', 'Spread ${item.spread}')"
+              class="w-full h-full object-cover max-h-[380px]"
+            />
+          </div>
+          <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-widest text-cobalt font-semibold">Spread ${item.spread} · ${item.kicker}</span>
+              <h3 class="font-serif text-3xl font-bold text-navy mt-1">${item.title}</h3>
+              <p class="font-serif italic text-base text-azulejo mt-1">${item.subtitle}</p>
+              <p class="text-sm text-muted mt-3 leading-relaxed">${item.story}</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-navy/10 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="font-semibold text-sm text-ink">${item.dishName}</span>
+                <span class="ml-2 font-mono text-sm font-bold text-navy">R ${item.price}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="addToTab('${item.dishName.replace(/'/g, "\\'")}', ${item.price})" class="px-4 py-2 rounded-xl bg-navy text-crisp text-xs font-bold hover:bg-cobalt">
+                  + Add to Tab
+                </button>
+                <button type="button" onclick="openBookingModal()" class="px-4 py-2 rounded-xl border border-navy/25 text-navy text-xs font-bold hover:bg-navy/5">
+                  Reserve
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function goToSpread(index) {
+      const total = JOURNAL_SPREADS.length;
+      currentSpreadIndex = ((index % total) + total) % total;
+      renderFlipbook();
+    }
+
+    function nextSpread() {
+      goToSpread(currentSpreadIndex + 1);
+    }
+
+    function prevSpread() {
+      goToSpread(currentSpreadIndex - 1);
+    }
+
+    function setGalleryMode(mode) {
+      currentGalleryMode = mode;
+      const flipView = document.getElementById('flipbook-view');
+      const allView = document.getElementById('all-spreads-view');
+      const flipBtn = document.getElementById('mode-flipbook-btn');
+      const allBtn = document.getElementById('mode-all-btn');
+
+      if (mode === 'all') {
+        flipView.classList.add('hidden');
+        allView.classList.remove('hidden');
+        renderAllSpreads();
+        allBtn.className = 'px-4 py-2 rounded-full text-xs font-bold bg-navy text-crisp shadow-xs transition-all';
+        flipBtn.className = 'px-4 py-2 rounded-full text-xs font-bold bg-crisp text-navy border border-navy/20 hover:border-navy transition-all';
+      } else {
+        allView.classList.add('hidden');
+        flipView.classList.remove('hidden');
+        renderFlipbook();
+        flipBtn.className = 'px-4 py-2 rounded-full text-xs font-bold bg-navy text-crisp shadow-xs transition-all';
+        allBtn.className = 'px-4 py-2 rounded-full text-xs font-bold bg-crisp text-navy border border-navy/20 hover:border-navy transition-all';
+      }
+    }
+
+    function toggleFocusMagazineMode() {
+      const active = document.body.classList.toggle('focus-magazine-mode');
+      const btn = document.getElementById('focus-mag-btn');
+      if (btn) {
+        btn.textContent = active ? 'Exit Focus Mode' : 'Focus Magazine Only';
+      }
+      showToast(active ? 'Magazine Focus Mode enabled' : 'Full site restored');
+    }
+
+    function renderCategoryPills() {
+      const categories = ['All', ...new Set(MENU_ITEMS.map((m) => m.category))];
+      const container = document.getElementById('menu-category-pills');
+      if (!container) return;
+      container.innerHTML = categories.map((cat) => `
+        <button
+          type="button"
+          onclick="setCategoryFilter('${cat.replace(/'/g, "\\'")}')"
+          class="px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors ${activeCategory === cat ? 'bg-cobalt text-crisp' : 'bg-porcelain text-navy border border-navy/15 hover:border-navy'}"
+        >
+          ${cat}
+        </button>
+      `).join('');
+    }
+
+    function setCategoryFilter(cat) {
+      activeCategory = cat;
+      renderCategoryPills();
+      renderMenu();
+    }
+
+    function setOriginFilter(origin) {
+      activeOrigin = origin;
+      document.querySelectorAll('.origin-pill').forEach((btn) => {
+        const selected = btn.dataset.origin === origin;
+        btn.className = selected
+          ? 'origin-pill px-3 py-1 rounded-full text-xs font-bold bg-navy text-crisp'
+          : 'origin-pill px-3 py-1 rounded-full text-xs font-bold bg-porcelain text-navy border border-navy/20';
+      });
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById('menu-grid');
+      if (!grid) return;
+      const query = (document.getElementById('menu-search')?.value || '').trim().toLowerCase();
+
+      const filtered = MENU_ITEMS.filter((item) => {
+        const matchesCat = activeCategory === 'All' || item.category === activeCategory;
+        const matchesOrigin = activeOrigin === 'ALL' || item.origin === activeOrigin;
+        const matchesQuery = !query || item.name.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query) || item.category.toLowerCase().includes(query);
+        return matchesCat && matchesOrigin && matchesQuery;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-muted">No dishes match your filter. Try clearing your search or selecting All categories.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((item) => `
+        <div class="bg-porcelain rounded-2xl p-5 border border-navy/15 flex flex-col justify-between hover:border-cobalt/60 transition-colors">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-cobalt font-semibold">${item.category}</span>
+              <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-navy/10 text-navy">${item.origin}</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-navy mt-1">${item.name}</h3>
+            <p class="text-xs text-muted mt-1.5 leading-relaxed">${item.desc}</p>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-navy/10 flex items-center justify-between">
+            <span class="font-mono text-base font-bold text-navy">R ${item.price}</span>
+            <button
+              type="button"
+              onclick="addToTab('${item.name.replace(/'/g, "\\'")}', ${item.price})"
+              class="px-3.5 py-2 rounded-xl bg-navy text-crisp text-xs font-bold hover:bg-cobalt transition-colors"
+            >
+              + Add to Tab
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addToTab(name, price) {
+      const existing = tableTab.find((entry) => entry.name === name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        tableTab.push({ name, price: Number(price), qty: 1 });
+      }
+      renderTabDrawer();
+      showToast(`Added ${name} to Table Tab`);
+    }
+
+    function updateTabQty(index, delta) {
+      if (!tableTab[index]) return;
+      tableTab[index].qty += delta;
+      if (tableTab[index].qty <= 0) {
+        tableTab.splice(index, 1);
+      }
+      renderTabDrawer();
+    }
+
+    function clearTab() {
+      tableTab = [];
+      renderTabDrawer();
+    }
+
+    function renderTabDrawer() {
+      const countEl = document.getElementById('nav-tab-count');
+      const totalItems = tableTab.reduce((sum, item) => sum + item.qty, 0);
+      if (countEl) countEl.textContent = String(totalItems);
+
+      const listEl = document.getElementById('tab-items-list');
+      if (listEl) {
+        if (!tableTab.length) {
+          listEl.innerHTML = `<div class="text-center py-12 text-xs text-muted">Your Table Tab is empty. Add dishes from The Atasca Journal or À La Carte Menu to estimate your group bill.</div>`;
+        } else {
+          listEl.innerHTML = tableTab.map((item, idx) => `
+            <div class="bg-crisp rounded-2xl p-3.5 border border-navy/10 flex items-center justify-between gap-3">
+              <div>
+                <p class="text-xs font-bold text-ink">${item.name}</p>
+                <p class="font-mono text-[11px] text-muted">R ${item.price} each</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="updateTabQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-porcelain border border-navy/20 text-navy font-bold text-xs">−</button>
+                <span class="font-mono text-xs font-bold w-5 text-center">${item.qty}</span>
+                <button type="button" onclick="updateTabQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-navy text-crisp font-bold text-xs">+</button>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      const subtotal = tableTab.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const includeService = document.getElementById('service-charge-toggle')?.checked;
+      const service = includeService ? Math.round(subtotal * 0.1) : 0;
+      const total = subtotal + service;
+
+      document.getElementById('tab-subtotal').textContent = `R ${subtotal}`;
+      document.getElementById('tab-service').textContent = `R ${service}`;
+      document.getElementById('tab-total').textContent = `R ${total}`;
+    }
+
+    function toggleTabDrawer(open) {
+      const drawer = document.getElementById('tab-drawer');
+      const backdrop = document.getElementById('tab-drawer-backdrop');
+      if (!drawer || !backdrop) return;
+      if (open) {
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        backdrop.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    function shareTabWhatsApp() {
+      if (!tableTab.length) {
+        showToast('Add at least one item to your tab first');
+        return;
+      }
+      const branch = BRANCHES[currentBranchId] || BRANCHES.westville;
+      const subtotal = tableTab.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const includeService = document.getElementById('service-charge-toggle')?.checked;
+      const service = includeService ? Math.round(subtotal * 0.1) : 0;
+      const total = subtotal + service;
+
+      const lines = tableTab.map((i) => `• ${i.qty}x ${i.name} (R ${i.price * i.qty})`).join('\n');
+      const msg = `Olá atasca! Estimated Table Tab (${branch.name}):\n\n${lines}\n\nSubtotal: R ${subtotal}\nService (10%): R ${service}\nEstimated Total: R ${total}`;
+      window.open(`https://wa.me/${branch.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    }
+
+    function openBookingModal(branchId) {
+      if (branchId && BRANCHES[branchId]) {
+        selectBranch(branchId);
+      }
+      const selectEl = document.getElementById('booking-branch');
+      if (selectEl) selectEl.value = currentBranchId;
+
+      const dateEl = document.getElementById('booking-date');
+      if (dateEl && !dateEl.value) {
+        dateEl.value = new Date().toISOString().split('T')[0];
+      }
+
+      const modal = document.getElementById('booking-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('booking-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function submitWhatsAppBooking(event) {
+      event.preventDefault();
+      const branchKey = document.getElementById('booking-branch').value;
+      const branch = BRANCHES[branchKey] || BRANCHES.westville;
+      const name = document.getElementById('booking-name').value.trim();
+      const guests = document.getElementById('booking-guests').value;
+      const date = document.getElementById('booking-date').value;
+      const time = document.getElementById('booking-time').value;
+      const notes = document.getElementById('booking-notes').value.trim();
+
+      const msg = `Olá ${branch.name}! I would like to reserve a table:\n\n• Name: ${name}\n• Guests: ${guests}\n• Date: ${date}\n• Time: ${time}${notes ? `\n• Notes: ${notes}` : ''}`;
+      closeBookingModal();
+      window.open(`https://wa.me/${branch.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById('install-pwa-btn');
+      if (btn) {
+        btn.classList.remove('hidden');
+        btn.classList.add('inline-flex');
+      }
+    });
+
+    async function installAtascaApp() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+      } else {
+        showToast('Tap your browser menu (⋮) → Install App / Add to Home Screen');
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (currentGalleryMode === 'flipbook') {
+        if (e.key === 'ArrowRight') nextSpread();
+        if (e.key === 'ArrowLeft') prevSpread();
+      }
+    });
+
+    window.selectBranch = selectBranch;
+    window.goToSpread = goToSpread;
+    window.nextSpread = nextSpread;
+    window.prevSpread = prevSpread;
+    window.setGalleryMode = setGalleryMode;
+    window.toggleFocusMagazineMode = toggleFocusMagazineMode;
+    window.setCategoryFilter = setCategoryFilter;
+    window.setOriginFilter = setOriginFilter;
+    window.renderMenu = renderMenu;
+    window.addToTab = addToTab;
+    window.updateTabQty = updateTabQty;
+    window.clearTab = clearTab;
+    window.toggleTabDrawer = toggleTabDrawer;
+    window.shareTabWhatsApp = shareTabWhatsApp;
+    window.openBookingModal = openBookingModal;
+    window.closeBookingModal = closeBookingModal;
+    window.submitWhatsAppBooking = submitWhatsAppBooking;
+    window.installAtascaApp = installAtascaApp;
+    window.handleImageError = handleImageError;
+
+    selectBranch('westville');
+    renderFlipbook();
+    renderCategoryPills();
+    renderMenu();
+    renderTabDrawer();
+  </script>
+</body>
+</html>
